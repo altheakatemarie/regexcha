@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Regex Challenge Game</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- BACKGROUND DECORATIONS -->
+  <div class="bg-shape shape-1"></div>
+  <div class="bg-shape shape-2"></div>
+
+  <div class="butterfly butterfly-1">🦋</div>
+  <div class="butterfly butterfly-2">🦋</div>
+
+  <div class="ribbon ribbon-1">🎀</div>
+  <div class="ribbon ribbon-2">🎀</div>
+
+
+  <main class="app">
+
+    <!-- =========================
+         START SCREEN
+    ========================== -->
+    <section id="startScreen" class="screen active">
+
+      <div class="card start-card">
+
+        <div class="logo">RX</div>
+
+        <p class="eyebrow">
+          REGULAR EXPRESSION GAME
+        </p>
+
+        <h1>Regex Challenge</h1>
+
+        <p class="subtitle">
+          Match the displayed regular expression by entering a valid string.
+          Answer correctly and quickly to earn more points!
+        </p>
+
+
+        <div class="info-grid">
+
+          <div class="info-box">
+            <span class="info-number">10</span>
+
+            <span class="info-text">
+              Challenges
+            </span>
+          </div>
+
+
+          <div class="info-box">
+            <span class="info-number">10</span>
+
+            <span class="info-text">
+              Max Points
+            </span>
+          </div>
+
+
+          <div class="info-box">
+            <span class="info-number">-1</span>
+
+            <span class="info-text">
+              Every 5 Seconds
+            </span>
+          </div>
+
+        </div>
+
+
+        <button
+          id="startBtn"
+          class="btn btn-primary"
+        >
+          Start Game 🎀
+        </button>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         GAME SCREEN
+    ========================== -->
+    <section id="gameScreen" class="screen">
+
+      <div class="game-header">
+
+        <div class="header-box">
+
+          <span class="header-label">
+            Challenge
+          </span>
+
+          <strong id="challengeCount">
+            1 / 10
+          </strong>
+
+        </div>
+
+
+        <div class="header-box">
+
+          <span class="header-label">
+            Time
+          </span>
+
+          <strong>
+            <span id="timer">0</span>s
+          </strong>
+
+        </div>
+
+
+        <div class="header-box">
+
+          <span class="header-label">
+            Score
+          </span>
+
+          <strong id="score">
+            0
+          </strong>
+
+        </div>
+
+      </div>
+
+
+      <div class="card game-card">
+
+        <div class="progress-wrap">
+          <div
+            id="progressBar"
+            class="progress-bar"
+          ></div>
+        </div>
+
+
+        <p class="eyebrow">
+          MATCH THIS PATTERN
+        </p>
+
+
+        <div
+          id="regexDisplay"
+          class="regex-display"
+        >
+          /^[A-Z]{3}\d{2}$/
+        </div>
+
+
+        <p
+          id="hint"
+          class="hint"
+        >
+          Enter 3 uppercase letters followed by 2 digits.
+        </p>
+
+
+        <div class="input-group">
+
+          <label for="answerInput">
+            Your Answer
+          </label>
+
+
+          <input
+            type="text"
+            id="answerInput"
+            placeholder="Example: ABC12"
+            autocomplete="off"
+          >
+
+        </div>
+
+
+        <div
+          id="feedback"
+          class="feedback"
+        ></div>
+
+
+        <div class="button-row">
+
+          <button
+            id="checkBtn"
+            class="btn btn-primary"
+          >
+            Check Answer
+          </button>
+
+
+          <button
+            id="nextBtn"
+            class="btn btn-secondary hidden"
+          >
+            Next Challenge →
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         END SCREEN
+    ========================== -->
+    <section id="endScreen" class="screen">
+
+      <div class="card end-card">
+
+        <div class="end-icon">
+          🎀🦋🎀
+        </div>
+
+
+        <p class="eyebrow">
+          GAME COMPLETE
+        </p>
+
+
+        <h1>
+          Well Done!
+        </h1>
+
+
+        <p class="subtitle">
+          Your final score is:
+        </p>
+
+
+        <div
+          id="finalScore"
+          class="final-score"
+        >
+          0
+        </div>
+
+
+        <p
+          id="finalMessage"
+          class="final-message"
+        ></p>
+
+
+        <button
+          id="restartBtn"
+          class="btn btn-primary"
+        >
+          Play Again 🦋
+        </button>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>
